@@ -62,6 +62,7 @@ export default function StudentReceipt({ students = [], fees = [] }) {
           <p><b>Name:</b> {student.name}</p>
           <p><b>Age:</b> {student.age}</p>
           <p><b>Trainer:</b> {student.trainerName}</p>
+          <p><b>School:</b> {student.schoolName || '-'}</p> {/* <--- Added School Name */}
           <p><b>Phone:</b> {student.phone}</p>
           <p><b>Standard:</b> {student.standard}</p>
           <p><b>Belt:</b> {student.belt}</p>

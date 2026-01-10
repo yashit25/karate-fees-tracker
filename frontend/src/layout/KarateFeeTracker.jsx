@@ -96,7 +96,8 @@ export default function KarateFeeTracker() {
     trainerName: "",
     standard: "",
     phone: "",
-    monthlyFee: ""
+    monthlyFee: "",
+    schoolName: "" // <--- Added schoolName
   });
 
   // --- PHASE 4: VALIDATION STATE ---
@@ -495,7 +496,7 @@ export default function KarateFeeTracker() {
                            onClick={() => {
                                setEditingStudent(null);
                                setStudentForm({
-                               name: "", age: "", belt: "", trainerName: "", standard: "", phone: "", monthlyFee: ""
+                               name: "", age: "", belt: "", trainerName: "", standard: "", phone: "", monthlyFee: "", schoolName: "" // <--- Added here
                                });
                                setFormErrors({}); // Reset errors on open
                                setStudentModalOpen(true);
@@ -533,6 +534,10 @@ export default function KarateFeeTracker() {
                               <div className="flex items-center gap-2">
                                  <User size={14} className="text-slate-400" />
                                  <span>Trainer: {student.trainerName}</span>
+                              </div>
+                              <div className="flex items-center gap-2">
+                                 <Award size={14} className="text-slate-400" />
+                                 <span>School: {student.schoolName || '-'}</span>
                               </div>
                               <div className="flex items-center gap-2">
                                  <Phone size={14} className="text-slate-400" />
@@ -769,8 +774,8 @@ export default function KarateFeeTracker() {
                 <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden transform transition-all scale-100">
                   <div className="bg-slate-900 px-6 py-4 flex justify-between items-center">
                       <div>
-                         <h3 className="text-white font-bold text-lg">{activeFeeRecord.studentName || 'Fee Details'}</h3>
-                         <p className="text-indigo-300 text-sm">{activeFeeRecord.month}</p>
+                          <h3 className="text-white font-bold text-lg">{activeFeeRecord.studentName || 'Fee Details'}</h3>
+                          <p className="text-indigo-300 text-sm">{activeFeeRecord.month}</p>
                       </div>
                       <button onClick={() => setPaymentModalOpen(false)} className="text-slate-400 hover:text-white transition-colors">
                         <X size={24} />
@@ -861,13 +866,13 @@ export default function KarateFeeTracker() {
                       {editingStudent ? "Edit Student" : "Add Student"}
                   </h3>
     
-                  {["name","age","belt","trainerName","standard","phone","monthlyFee"].map(field => (
+                  {["name","age","belt","trainerName","schoolName","standard","phone","monthlyFee"].map(field => (
                       <div key={field} className="mb-2">
-                          <label className="text-xs font-semibold text-slate-500 uppercase mb-1 block">{field}</label>
+                          <label className="text-xs font-semibold text-slate-500 uppercase mb-1 block">{field === "schoolName" ? "School Name" : field}</label>
                           <input
                               type={field === "age" || field === "monthlyFee" ? "number" : "text"}
                               inputMode={field === "phone" ? "numeric" : undefined}
-                              placeholder={`Enter ${field}`}
+                              placeholder={`Enter ${field === "schoolName" ? "School Name" : field}`}
                               value={studentForm[field] || ""}
                               onChange={e => setStudentForm({ ...studentForm, [field]: e.target.value })}
                               className={`w-full border rounded-lg p-2 text-sm outline-none transition-all ${

@@ -12,7 +12,8 @@ const addStudent = async (req, res) => {
       trainerName,
       standard,
       phone,
-      monthlyFee
+      monthlyFee,
+      schoolName // <--- Added: Extract schoolName from request
     } = req.body;
 
     // Manual strict validation
@@ -22,6 +23,9 @@ const addStudent = async (req, res) => {
     if (!standard) return res.status(400).json({ message: "Standard is required" });
     if (!/^\d{10}$/.test(phone)) return res.status(400).json({ message: "Phone number must be 10 digits" });
     if (!monthlyFee || monthlyFee < 1) return res.status(400).json({ message: "Monthly fee must be greater than 0" });
+    
+    // Note: I have left schoolName optional. If you want it required, add:
+    //if (!schoolName) return res.status(400).json({ message: "School name is required" });
 
     const student = new Student({
       name,
@@ -30,7 +34,8 @@ const addStudent = async (req, res) => {
       trainerName,
       standard,
       phone,
-      monthlyFee
+      monthlyFee,
+      schoolName // <--- Added: Save schoolName to database
     });
 
     const savedStudent = await student.save();
@@ -80,6 +85,7 @@ const updateStudent = async (req, res) => {
     if (phone && !/^\d{10}$/.test(phone)) return res.status(400).json({ message: "Phone number must be 10 digits" });
     if (monthlyFee && monthlyFee < 1) return res.status(400).json({ message: "Monthly fee must be greater than 0" });
 
+    // Since req.body is passed here, schoolName will update automatically if sent from frontend
     const student = await Student.findByIdAndUpdate(
       req.params.id,
       req.body,

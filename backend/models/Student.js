@@ -27,6 +27,11 @@ const studentSchema = new mongoose.Schema(
       type: String,
       required: [true, "Standard is required"]
     },
+    schoolName: {
+      type: String,
+      required: false, // Optional, so it doesn't break old records
+      default: ''
+    },
     phone: {
       type: String,
       required: [true, "Phone number is required"],
